@@ -1,0 +1,1896 @@
+<!doctype html>
+<html lang="ja" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>ターゲット1900 Ultimate v9.0</title>
+    <meta name="theme-color" content="#0f111a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+      @custom-variant dark (&:where(.dark, .dark *));
+    </style>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="bg-slate-100 dark:bg-[#090b10] text-slate-800 dark:text-slate-100 min-h-screen flex flex-col items-center transition-colors duration-200">
+    <!-- トップナビゲーションバー -->
+    <header class="w-full bg-white/95 dark:bg-[#10131e] border-b border-slate-200 dark:border-slate-800/90 sticky top-0 z-40">
+      <div class="max-w-5xl mx-auto px-3 py-2 flex items-center justify-between gap-1.5">
+        <button type="button" onclick="showStartScreen()" class="flex items-center gap-2 text-left min-w-0 cursor-pointer">
+          <div class="w-8 h-8 rounded-lg bg-indigo-600/20 border border-indigo-500/40 text-indigo-400 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-book-bookmark text-sm"></i>
+          </div>
+          <div class="min-w-0 leading-tight">
+            <div class="font-black text-xs sm:text-sm text-slate-900 dark:text-white truncate">ターゲット1900</div>
+            <div class="text-[10px] font-extrabold text-indigo-500 dark:text-indigo-400">Ultimate v9.0</div>
+          </div>
+        </button>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            onclick="openRankingModal()"
+            class="w-8 h-8 rounded-full bg-slate-100 dark:bg-[#1a1f2e] hover:bg-slate-200 dark:hover:bg-slate-800 text-amber-400 flex items-center justify-center border border-slate-200 dark:border-slate-700/80 transition cursor-pointer"
+            title="ランキング"
+          >
+            <i class="fa-solid fa-trophy text-xs"></i>
+          </button>
+
+          <button
+            type="button"
+            onclick="openAuthModal()"
+            class="px-2.5 py-1.5 rounded-full bg-slate-100 dark:bg-[#1a1f2e] hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/80 text-[11px] font-black text-slate-700 dark:text-slate-200 max-w-[76px] truncate transition cursor-pointer"
+          >
+            <span id="auth-header-label">ログイン</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="toggleDeviceViewMode()"
+            class="px-2.5 py-1.5 rounded-full bg-slate-100 dark:bg-[#1a1f2e] hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/80 text-[11px] font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1 transition cursor-pointer"
+          >
+            <i id="device-icon" class="fa-solid fa-mobile-screen text-[11px]"></i>
+            <span id="device-label">自動</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="toggleDarkMode()"
+            class="w-8 h-8 rounded-full bg-slate-100 dark:bg-[#1a1f2e] hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/80 text-amber-400 flex items-center justify-center transition cursor-pointer"
+            title="テーマ切替"
+          >
+            <i id="theme-icon" class="fa-solid fa-sun text-xs"></i>
+          </button>
+
+          <button
+            type="button"
+            onclick="toggleSound()"
+            class="px-2.5 py-1.5 rounded-full bg-slate-100 dark:bg-[#1a1f2e] hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/80 text-[11px] font-black text-sky-500 dark:text-sky-400 flex items-center gap-1 transition cursor-pointer"
+          >
+            <i id="sound-icon" class="fa-solid fa-volume-high text-[11px]"></i>
+            <span id="sound-label">ON</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- メインコンテナ -->
+    <main id="main-container" class="w-full max-w-md px-3 py-4 flex-1 transition-all duration-300">
+      <div class="bg-white dark:bg-[#121622] rounded-3xl border border-slate-200 dark:border-slate-800/90 shadow-2xl p-4 space-y-3.5 relative">
+        <!-- ==================================================================== -->
+        <!-- 1. ホーム画面 -->
+        <!-- ==================================================================== -->
+        <section id="dashboard-screen" class="space-y-3">
+          <!-- ランク＆ポイントカード（モダンHUDデザイン） -->
+          <div
+            id="rank-card-container"
+            class="relative overflow-hidden p-4 rounded-2xl bg-gradient-to-br from-slate-50 via-white to-indigo-50/60 dark:from-[#161b2c] dark:via-[#141928] dark:to-[#1b2038] border border-slate-200/90 dark:border-indigo-500/25 shadow-lg space-y-3"
+          >
+            <!-- 背景装飾グロー -->
+            <div class="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full bg-indigo-500/10 blur-2xl"></div>
+
+            <!-- 上段：ランクバッジ ＆ アクションボタン -->
+            <div class="relative flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <button
+                  type="button"
+                  id="user-rank-badge"
+                  onclick="openRankRulesModal()"
+                  class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-200/90 dark:bg-[#23293d] text-slate-800 dark:text-white text-xs font-black whitespace-nowrap shrink-0 shadow-sm hover:brightness-110 transition cursor-pointer"
+                >
+                  <i class="fa-solid fa-crown text-[10px]"></i>
+                  <span id="rank-name-text">ビギナー クラス5</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="openRankRulesModal()"
+                  title="ランク仕様を見る"
+                  class="w-6 h-6 rounded-full bg-slate-200/80 dark:bg-[#23293d] hover:bg-indigo-600 hover:text-white text-slate-500 dark:text-slate-300 text-[10px] font-black flex items-center justify-center shrink-0 transition cursor-pointer"
+                >
+                  ?
+                </button>
+              </div>
+
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  onclick="openGuideModal()"
+                  class="px-2 py-1 rounded-lg bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/30 text-[10px] font-black text-indigo-500 dark:text-indigo-300 flex items-center gap-1 transition cursor-pointer"
+                >
+                  <i class="fa-solid fa-calculator text-[9px]"></i><span>pt計算</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="resetRankScore()"
+                  class="px-2 py-1 rounded-lg bg-slate-200/80 dark:bg-[#23293d] hover:text-rose-400 text-[10px] font-bold text-slate-500 dark:text-slate-300 flex items-center gap-1 transition cursor-pointer"
+                >
+                  <i class="fa-solid fa-rotate-left text-[9px]"></i><span>初期化</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 中段：メインポイント表示 ＆ 同期ステータス -->
+            <div class="relative flex items-end justify-between gap-2 pt-0.5">
+              <div>
+                <div class="text-[10px] font-extrabold tracking-wider text-slate-400 uppercase">SEASON SCORE</div>
+                <div id="total-score-display" class="text-2xl sm:text-3xl font-black tracking-tight tabular-nums text-slate-900 dark:text-white leading-none mt-0.5">
+                  0 <span class="text-xs font-extrabold text-indigo-500 dark:text-indigo-400">pt</span>
+                </div>
+              </div>
+
+              <div class="text-right space-y-1">
+                <div id="sync-status-badge" class="text-[11px] font-bold text-emerald-500 flex items-center justify-end gap-1.5"><i class="fa-solid fa-hard-drive"></i> ローカル保存</div>
+                <div id="season-days-left" class="text-[10px] font-bold text-slate-500 dark:text-slate-400">シーズン残り: --日 (12/1起点)</div>
+              </div>
+            </div>
+
+            <!-- 下段：次クラスまでの進捗バー -->
+            <div class="relative space-y-1.5 pt-0.5">
+              <div class="flex items-center justify-between text-[11px] font-bold">
+                <span id="rank-progress-pct-text" class="text-slate-500 dark:text-slate-400 font-extrabold">次のクラスまで 0%</span>
+                <span id="next-rank-pt" class="text-indigo-600 dark:text-indigo-400 font-black tabular-nums">あと 600 pt</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-200 dark:bg-[#0e121d] rounded-full overflow-hidden p-0.5 border border-slate-300/50 dark:border-slate-800">
+                <div
+                  id="rank-progress-bar"
+                  class="h-full bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 rounded-full transition-all duration-500 shadow-[0_0_10px_rgba(99,102,241,0.5)]"
+                  style="width: 0%"
+                ></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 今週学んだ総単語数 ＆ 全単語辞書 -->
+          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-[#181d2c] border border-slate-200 dark:border-slate-800 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <button type="button" onclick="toggleWeeklyDetail()" class="flex items-center gap-1.5 text-xs font-black text-slate-700 dark:text-slate-200 cursor-pointer">
+                <i class="fa-regular fa-calendar text-indigo-400"></i>
+                <span>学習データ詳細 (週間・累計)</span>
+                <i id="weekly-chevron" class="fa-solid fa-chevron-down text-[10px] text-slate-400 transition-transform"></i>
+              </button>
+              <button
+                type="button"
+                onclick="openReferenceModal()"
+                class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-black flex items-center gap-1.5 shadow-sm cursor-pointer"
+              >
+                <i class="fa-solid fa-book-open text-[10px]"></i>
+                <span>全単語辞書</span>
+              </button>
+            </div>
+            <div id="weekly-detail-box" class="hidden pt-2 border-t border-slate-200 dark:border-slate-800 grid grid-cols-3 gap-2 text-center">
+              <div class="p-2 rounded-xl bg-white dark:bg-[#121622] border border-slate-200/70 dark:border-slate-800">
+                <div class="text-[10px] font-bold text-slate-400">今週の単語数</div>
+                <strong id="weekly-learned-count" class="text-xs font-black text-slate-800 dark:text-white">0 語</strong>
+              </div>
+              <div class="p-2 rounded-xl bg-white dark:bg-[#121622] border border-slate-200/70 dark:border-slate-800">
+                <div class="text-[10px] font-bold text-slate-400">総合単語数</div>
+                <strong id="total-learned-count" class="text-xs font-black text-emerald-400">0 語</strong>
+              </div>
+              <div class="p-2 rounded-xl bg-white dark:bg-[#121622] border border-slate-200/70 dark:border-slate-800">
+                <div class="text-[10px] font-bold text-slate-400">今週の獲得pt</div>
+                <strong id="weekly-score-display" class="text-xs font-black text-indigo-400">0 pt</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI長文生成機能（折りたたみアコーディオン・初期非展開） -->
+          <details class="group p-3 rounded-2xl bg-slate-50 dark:bg-[#181d2c] border border-slate-200 dark:border-slate-800 space-y-2.5">
+            <summary class="flex items-center justify-between cursor-pointer select-none list-none">
+              <div class="flex items-center gap-1.5 text-xs font-black text-indigo-500 dark:text-indigo-400">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <span>AI長文生成・学習</span>
+              </div>
+              <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 transition-transform group-open:rotate-180"></i>
+            </summary>
+            <div class="space-y-3 pt-2 border-t border-slate-200 dark:border-slate-800">
+              <!-- ホーム画面の指定範囲・コロケーション対応AI長文生成パネル -->
+              <div class="rounded-xl bg-white dark:bg-[#121622] border border-indigo-500/30 overflow-hidden p-3 space-y-3 text-left">
+                <div class="flex items-center gap-1.5 text-xs font-black text-indigo-400 dark:text-indigo-300">
+                  <i class="fa-solid fa-sparkles"></i>
+                  <span>AIで長文を生成（指定範囲・コロケーション対応）</span>
+                </div>
+                <div class="space-y-1.5">
+                  <label class="text-[10px] font-black text-slate-400 block">生成モード選択</label>
+                  <div class="grid grid-cols-2 gap-1.5">
+                    <button
+                      type="button"
+                      id="home-ai-mode-btn-weak"
+                      onclick="setHomeAiMode('weak')"
+                      class="py-2 px-2 rounded-xl bg-indigo-600 text-white font-black text-[11px] flex items-center justify-center gap-1 cursor-pointer"
+                    >
+                      <i class="fa-solid fa-fire text-[10px]"></i><span>苦手単語から</span>
+                    </button>
+                    <button
+                      type="button"
+                      id="home-ai-mode-btn-range"
+                      onclick="setHomeAiMode('range')"
+                      class="py-2 px-2 rounded-xl bg-slate-100 dark:bg-[#181d2c] text-slate-600 dark:text-slate-300 font-bold text-[11px] flex items-center justify-center gap-1 cursor-pointer"
+                    >
+                      <i class="fa-solid fa-list-ol text-[10px]"></i><span>範囲・単語数指定</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- モードB専用設定パネル -->
+                <div id="home-ai-range-config-box" class="hidden space-y-2.5 pt-1 border-t border-slate-200 dark:border-slate-800">
+                  <div class="space-y-1">
+                    <label class="text-[10px] font-black text-indigo-400 flex items-center justify-between">
+                      <span>出題範囲 (単語No.)</span>
+                      <span class="text-slate-400">1 〜 1500</span>
+                    </label>
+                    <div class="flex items-center gap-2">
+                      <input
+                        type="number"
+                        id="home-ai-range-start"
+                        value="1"
+                        min="1"
+                        max="1500"
+                        class="w-full py-1.5 px-2 rounded-lg bg-slate-100 dark:bg-[#181d2c] border border-slate-300 dark:border-slate-700 font-black text-center text-xs"
+                      />
+                      <span class="font-black text-slate-400">〜</span>
+                      <input
+                        type="number"
+                        id="home-ai-range-end"
+                        value="200"
+                        min="1"
+                        max="1500"
+                        class="w-full py-1.5 px-2 rounded-lg bg-slate-100 dark:bg-[#181d2c] border border-slate-300 dark:border-slate-700 font-black text-center text-xs"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="space-y-1">
+                    <label class="text-[10px] font-black text-indigo-400 flex items-center justify-between">
+                      <span>抽出単語数 (1〜1500語)</span>
+                      <span class="text-slate-400 font-bold">デフォルト: 10語</span>
+                    </label>
+                    <input
+                      type="number"
+                      id="home-ai-range-count"
+                      value="10"
+                      min="1"
+                      max="1500"
+                      class="w-full py-1.5 px-2 rounded-lg bg-slate-100 dark:bg-[#181d2c] border border-slate-300 dark:border-slate-700 font-black text-center text-xs"
+                    />
+                  </div>
+                </div>
+
+                <div class="space-y-1.5 pt-1 border-t border-slate-200 dark:border-slate-800">
+                  <label class="text-[10px] font-black text-slate-400 flex items-center justify-between">
+                    <span>英文の難易度レベル</span>
+                    <span id="home-ai-diff-desc" class="text-indigo-400 font-bold">英検2級〜共通テスト寸前</span>
+                  </label>
+                  <div class="grid grid-cols-3 gap-1.5">
+                    <button
+                      type="button"
+                      id="home-ai-diff-btn-easy"
+                      onclick="setHomeAiDifficulty('easy')"
+                      class="py-2 px-1.5 rounded-xl bg-slate-100 dark:bg-[#181d2c] text-slate-600 dark:text-slate-300 font-bold text-[11px] flex flex-col items-center justify-center leading-tight cursor-pointer"
+                    >
+                      <span>やさしい</span>
+                      <span class="text-[9px] opacity-80 mt-0.5">準2級相当</span>
+                    </button>
+                    <button
+                      type="button"
+                      id="home-ai-diff-btn-normal"
+                      onclick="setHomeAiDifficulty('normal')"
+                      class="py-2 px-1.5 rounded-xl bg-indigo-600 text-white font-black text-[11px] flex flex-col items-center justify-center leading-tight cursor-pointer"
+                    >
+                      <span>ふつう</span>
+                      <span class="text-[9px] opacity-90 mt-0.5">2級〜共テ寸前</span>
+                    </button>
+                    <button
+                      type="button"
+                      id="home-ai-diff-btn-hard"
+                      onclick="setHomeAiDifficulty('hard')"
+                      class="py-2 px-1.5 rounded-xl bg-slate-100 dark:bg-[#181d2c] text-slate-600 dark:text-slate-300 font-bold text-[11px] flex flex-col items-center justify-center leading-tight cursor-pointer"
+                    >
+                      <span>むずかしい</span>
+                      <span class="text-[9px] opacity-80 mt-0.5">共テ〜難関私大</span>
+                    </button>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onclick="submitHomeAiPassageGeneration()"
+                  class="w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:brightness-110 text-white font-black text-xs shadow-md flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  <i class="fa-solid fa-wand-magic-sparkles text-[10px]"></i>
+                  <span>AI長文生成を実行する</span>
+                </button>
+              </div>
+            </div>
+          </details>
+
+          <!-- 連続学習 ＆ 本日のノルマ -->
+          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-[#181d2c] border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 text-xs font-black text-amber-500 shrink-0">
+              <i class="fa-solid fa-fire"></i>
+              <span id="streak-days-text">1日 連続学習</span>
+            </div>
+            <div class="flex items-center gap-2 flex-1 justify-end min-w-0">
+              <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 truncate"> 本日のノルマ: <strong id="daily-quota-text" class="text-emerald-500">0</strong> / 30問 </span>
+              <div class="w-16 sm:w-20 h-2 bg-slate-200 dark:bg-[#23293d] rounded-full overflow-hidden shrink-0">
+                <div id="daily-quota-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 中段ボタン群（2行レイアウト・コンパクト） -->
+          <div class="space-y-1.5">
+            <!-- 1行目: 本日の復習 ＆ 苦手特訓 ＆ フラッシュ（3列） -->
+            <div class="grid grid-cols-3 gap-1.5">
+              <button
+                type="button"
+                onclick="startSrsReviewQuiz()"
+                class="py-2 px-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-center shadow-sm transition active:scale-[0.98] cursor-pointer whitespace-nowrap"
+              >
+                <div class="font-black text-[11px] flex items-center justify-center gap-1 whitespace-nowrap"><i class="fa-solid fa-brain text-[10px]"></i><span>本日の復習</span></div>
+                <div id="srs-due-badge" class="text-[9px] font-extrabold text-emerald-100 mt-0.5 whitespace-nowrap">0語 期限</div>
+              </button>
+
+              <button
+                type="button"
+                onclick="openReviewConfigScreen()"
+                class="py-2 px-1 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-center shadow-sm transition active:scale-[0.98] cursor-pointer whitespace-nowrap"
+              >
+                <div class="font-black text-[11px] flex items-center justify-center gap-1 whitespace-nowrap"><i class="fa-solid fa-fire text-[10px]"></i><span>苦手特訓</span></div>
+                <div id="weak-candidate-badge" class="text-[9px] font-extrabold text-rose-100 mt-0.5 whitespace-nowrap">0語 候補</div>
+              </button>
+
+              <button
+                type="button"
+                onclick="openFlashcardConfigFromHome()"
+                class="py-2 px-1 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-center shadow-sm transition active:scale-[0.98] cursor-pointer whitespace-nowrap"
+              >
+                <div class="font-black text-[11px] flex items-center justify-center gap-1 whitespace-nowrap"><i class="fa-solid fa-clone text-[10px]"></i><span>フラッシュカードモード</span></div>
+                <div class="text-[9px] font-extrabold text-indigo-100 mt-0.5 whitespace-nowrap">3秒タイマー</div>
+              </button>
+            </div>
+
+            <!-- 2行目: ★My単語帳 ＆ 弱点即復習 ＆ 今日の復習リセットゴミ箱 -->
+            <div class="flex items-center gap-1.5">
+              <button
+                type="button"
+                onclick="startBookmarkQuiz()"
+                class="flex-1 py-2 px-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-center shadow-sm transition active:scale-[0.98] cursor-pointer whitespace-nowrap"
+              >
+                <div class="font-black text-[11px] flex items-center justify-center gap-1 whitespace-nowrap"><i class="fa-solid fa-star text-[10px]"></i><span>★My単語帳</span></div>
+                <div id="bookmark-count-badge" class="text-[9px] font-extrabold text-amber-100 mt-0.5 whitespace-nowrap">0語 登録</div>
+              </button>
+
+              <button
+                type="button"
+                onclick="startQuickWeakReview()"
+                class="flex-1 py-2 px-2 rounded-xl bg-rose-500/90 hover:bg-rose-600 text-white text-center shadow-sm transition active:scale-[0.98] cursor-pointer whitespace-nowrap"
+              >
+                <div class="font-black text-[11px] flex items-center justify-center gap-1 whitespace-nowrap">
+                  <i class="fa-solid fa-bolt text-[10px]"></i><span id="weak-bar-label">弱点即復習 (0問)</span>
+                </div>
+                <div class="text-[9px] font-extrabold text-rose-100 mt-0.5 whitespace-nowrap">即座に特訓</div>
+              </button>
+
+              <button
+                type="button"
+                onclick="resetTodaySrsReview()"
+                class="w-[42px] h-[42px] shrink-0 rounded-xl bg-emerald-800/80 hover:bg-emerald-900 text-emerald-100 flex items-center justify-center shadow-sm transition active:scale-[0.98] cursor-pointer"
+                title="今日の復習リセット"
+              >
+                <i class="fa-regular fa-trash-can text-sm"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- SRS間隔設定バー（左下の重複要素は削除済み） -->
+          <div class="flex items-center justify-end px-1">
+            <button
+              type="button"
+              onclick="openSrsConfigModal()"
+              class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-[#181d2c] hover:text-indigo-400 border border-slate-200 dark:border-slate-800 text-[11px] font-bold text-slate-400 flex items-center gap-1 transition cursor-pointer"
+            >
+              <i class="fa-solid fa-sliders"></i><span>SRS間隔</span>
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onclick="openWeakWordsModal()"
+            class="w-full py-1.5 px-3 rounded-xl bg-slate-100 dark:bg-[#181d2c] hover:bg-slate-200 dark:hover:bg-slate-800/80 border border-slate-200 dark:border-slate-800 text-[11px] font-bold text-slate-600 dark:text-slate-300 flex items-center justify-between transition cursor-pointer"
+          >
+            <span class="flex items-center gap-1.5">
+              <i class="fa-solid fa-list-check text-rose-400 text-[11px]"></i>
+              <span
+                >苦手単語を確認（4択・スペル: <span id="weak-check-count" class="text-rose-400 font-black">0</span>語 / フラッシュ:
+                <span id="flash-weak-check-count" class="text-indigo-400 font-black">0</span>語）</span
+              >
+            </span>
+            <i class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i>
+          </button>
+
+          <!-- 通常クイズ -->
+          <button
+            type="button"
+            onclick="openConfigScreen()"
+            class="w-full py-3.5 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-sm sm:text-base shadow-lg shadow-indigo-600/25 flex items-center justify-center gap-2 transition active:scale-[0.98] cursor-pointer"
+          >
+            <i class="fa-solid fa-sliders"></i>
+            <span>通常クイズ（出題設定へ進む）</span>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </button>
+
+          <!-- スコアアタック -->
+          <div class="w-full p-2.5 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 text-white shadow-lg flex items-center justify-between gap-2">
+            <button type="button" onclick="openScoreAttackModal()" class="flex-1 flex items-center gap-2.5 text-left pl-1 cursor-pointer">
+              <i class="fa-solid fa-bolt text-base shrink-0"></i>
+              <span class="font-black text-xs sm:text-sm leading-tight">スコアアタック (公式レギュレーション)</span>
+            </button>
+            <button
+              type="button"
+              onclick="openScoreAttackRanking()"
+              class="px-2.5 py-1.5 rounded-xl bg-black/25 hover:bg-black/35 text-[10px] font-black leading-tight text-center shrink-0 cursor-pointer"
+            >
+              専用ランキ<br />ング
+            </button>
+          </div>
+
+          <!-- データ保存 / 復元 / このアプリについて -->
+          <div class="grid grid-cols-3 gap-2 pt-0.5">
+            <button
+              type="button"
+              onclick="exportBackupJson()"
+              class="py-2 px-2 rounded-xl bg-slate-100 dark:bg-[#181d2c] hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 text-[11px] font-bold text-sky-500 flex items-center justify-center gap-1 cursor-pointer"
+            >
+              <i class="fa-solid fa-download"></i><span>データ保存</span>
+            </button>
+            <button
+              type="button"
+              onclick="triggerImportBackup()"
+              class="py-2 px-2 rounded-xl bg-slate-100 dark:bg-[#181d2c] hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 text-[11px] font-bold text-emerald-500 flex items-center justify-center gap-1 cursor-pointer"
+            >
+              <i class="fa-solid fa-upload"></i><span>復元</span>
+            </button>
+            <button
+              type="button"
+              onclick="openAboutModal()"
+              class="py-2 px-2 rounded-xl bg-slate-100 dark:bg-[#181d2c] hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 text-[11px] font-bold text-indigo-400 flex items-center justify-center gap-1 cursor-pointer"
+            >
+              <i class="fa-solid fa-circle-info"></i><span>このアプリについて</span>
+            </button>
+            <input type="file" id="backup-file-input" accept=".json" class="hidden" onchange="importBackupJson(event)" />
+          </div>
+
+          <!-- 範囲別アナリティクス -->
+          <div class="rounded-2xl bg-slate-50 dark:bg-[#181d2c] border border-slate-200 dark:border-slate-800 overflow-hidden">
+            <button type="button" onclick="toggleAnalyticsAccordion()" class="w-full p-3 flex items-center justify-between text-xs font-black text-slate-600 dark:text-slate-300 cursor-pointer">
+              <span class="flex items-center gap-1.5">
+                <i class="fa-solid fa-chart-column text-indigo-400"></i>
+                <span>範囲別アナリティクス（タップで開閉）</span>
+              </span>
+              <i id="analytics-chevron" class="fa-solid fa-chevron-down text-[10px] text-slate-400 transition-transform"></i>
+            </button>
+
+            <div id="analytics-body" class="hidden p-3 pt-0 space-y-2.5 border-t border-slate-200 dark:border-slate-800">
+              <div class="flex items-center justify-between pt-2">
+                <div class="flex gap-1 bg-slate-200 dark:bg-[#10131e] p-0.5 rounded-lg text-[10px] font-black">
+                  <button type="button" id="stats-tab-mastery" onclick="setStatsDisplayMode('mastery')" class="px-2.5 py-1 rounded-md bg-indigo-600 text-white cursor-pointer">習得率</button>
+                  <button type="button" id="stats-tab-accuracy" onclick="setStatsDisplayMode('accuracy')" class="px-2.5 py-1 rounded-md text-slate-400 cursor-pointer">正答率</button>
+                </div>
+                <button type="button" onclick="resetStatsData()" class="text-[10px] font-bold text-slate-400 hover:text-rose-400 cursor-pointer">履歴リセット</button>
+              </div>
+              <div id="stats-graph-container" class="max-h-52 overflow-y-auto custom-scrollbar space-y-2 pr-1"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================== -->
+        <!-- 2. 通常クイズ出題設定画面 -->
+        <!-- ==================================================================== -->
+        <section id="config-screen" class="hidden space-y-3">
+          <div class="flex items-center justify-between">
+            <button type="button" onclick="showStartScreen()" class="text-xs font-bold text-slate-400 hover:text-white flex items-center gap-1 cursor-pointer">
+              <i class="fa-solid fa-arrow-left"></i> ホームへ戻る
+            </button>
+            <h2 class="font-black text-sm text-indigo-400">出題設定</h2>
+            <button
+              type="button"
+              onclick="openGuideModal()"
+              class="px-2.5 py-1 rounded-full bg-indigo-950/80 border border-indigo-500/40 text-[10px] font-black text-indigo-300 flex items-center gap-1 cursor-pointer"
+            >
+              <i class="fa-solid fa-circle-question"></i> 推奨設定?
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="p-3 rounded-2xl bg-slate-50 dark:bg-[#384a7e] border border-slate-200 dark:border-slate-800 space-y-1.5">
+              <label class="text-[11px] font-black text-indigo-400 flex items-center gap-1"> <i class="fa-solid fa-arrows-left-right"></i> 出題モード </label>
+              <select
+                id="direction-select-home"
+                onchange="setQuizDirection(this.value)"
+                class="w-full px-2.5 py-2 rounded-xl bg-white dark:bg-[#121622] border border-slate-300 dark:border-slate-700 font-black text-xs outline-none"
+              >
+                <option value="en_ja">英単語 ➔ 日本語</option>
+                <option value="ja_en">日本語 ➔ 英単語</option>
+              </select>
+            </div>
+
+            <div class="p-3 rounded-2xl bg-slate-50 dark:bg-[#181d2c] border border-slate-200 dark:border-slate-800 space-y-2">
+              <div class="text-[11px] font-black text-sky-400 flex items-center gap-1"><i class="fa-solid fa-volume-high"></i> 自動音声</div>
+              <label class="flex items-center justify-between text-[11px] font-bold text-slate-600 dark:text-slate-300 cursor-pointer">
+                <span>切替時に発音</span>
+                <input type="checkbox" id="auto-speech-toggle" checked class="w-4 h-4 accent-indigo-600 rounded cursor-pointer" />
+              </label>
+              <label class="flex items-center justify-between text-[11px] font-bold text-slate-600 dark:text-slate-300 cursor-pointer">
+                <span>カタカナ読み表示</span>
+                <input type="checkbox" id="kana-display-toggle" onchange="toggleKanaSetting(this.checked)" class="w-4 h-4 accent-indigo-600 rounded cursor-pointer" />
+              </label>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-[#181d2c] border border-slate-200 dark:border-slate-800 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-black text-sky-400 flex items-center gap-1"> <i class="fa-solid fa-shuffle"></i> 出題順序・対象 </span>
+              <span id="order-progress-badge" class="hidden text-[10px] font-black px-2 py-0.5 rounded-full bg-indigo-950 text-indigo-300"></span>
+              <button
+                type="button"
+                id="reset-coverage-btn"
+                onclick="resetCurrentRangeCoverage()"
+                class="hidden ml-1.5 px-2 py-0.5 rounded-md bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-300 text-[10px] font-black cursor-pointer"
+              >
+                <i class="fa-solid fa-rotate-left mr-0.5"></i>リセット
+              </button>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button
+                type="button"
+                id="order-btn-random"
+                onclick="selectQuizOrder('random')"
+                class="py-2 px-1.5 rounded-xl bg-indigo-600 text-white font-black text-[11px] flex items-center justify-center gap-1 cursor-pointer"
+              >
+                <i class="fa-solid fa-dice"></i><span>完全ランダム</span>
+              </button>
+              <button
+                type="button"
+                id="order-btn-cover_all"
+                onclick="selectQuizOrder('cover_all')"
+                class="py-2 px-1.5 rounded-xl bg-white dark:bg-[#22283a] text-slate-700 dark:text-slate-200 font-bold text-[11px] flex items-center justify-center gap-1 cursor-pointer"
+              >
+                <i class="fa-solid fa-layer-group"></i><span>網羅(1周)</span>
+              </button>
+              <button
+                type="button"
+                id="order-btn-weak_pool"
+                onclick="selectQuizOrder('weak_pool')"
+                class="py-2 px-1.5 rounded-xl bg-white dark:bg-[#22283a] text-slate-700 dark:text-slate-200 font-bold text-[11px] flex items-center justify-center gap-1 cursor-pointer"
+              >
+                <i class="fa-solid fa-fire text-rose-500"></i><span>苦手単語</span>
+              </button>
+            </div>
+            <p id="order-desc-text" class="text-[10px] font-bold text-slate-400">毎回範囲内からランダムに抽出します</p>
+          </div>
+
+          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-[#181d2c] border border-slate-200 dark:border-slate-800 space-y-2">
+            <span class="text-[11px] font-black text-indigo-400 flex items-center gap-1"> <i class="fa-solid fa-gamepad"></i> 出題スタイル（打ち込みは日→英専用・1.4倍） </span>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button
+                type="button"
+                id="mode-btn-choice"
+                onclick="selectQuizMode('choice')"
+                class="py-2.5 px-2 rounded-xl bg-indigo-600 text-white font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <i class="fa-solid fa-list-ul"></i><span>4択選択</span>
+              </button>
+              <button
+                type="button"
+                id="mode-btn-typing"
+                onclick="selectQuizMode('typing')"
+                class="py-2.5 px-2 rounded-xl bg-white dark:bg-[#22283a] text-slate-700 dark:text-slate-200 font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <i class="fa-solid fa-keyboard"></i><span>スペル打ち込み</span>
+              </button>
+              <button
+                type="button"
+                id="mode-btn-flashcard"
+                onclick="selectQuizMode('flashcard')"
+                class="py-2.5 px-2 rounded-xl bg-white dark:bg-[#22283a] text-slate-700 dark:text-slate-200 font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <i class="fa-solid fa-clone"></i><span>フラッシュ</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-[#181d2c] border border-slate-200 dark:border-slate-800 space-y-2.5">
+            <span class="text-[11px] font-black text-indigo-400 flex items-center gap-1"> <i class="fa-solid fa-list-ol"></i> 出題範囲 (1〜1500) </span>
+            <div class="flex items-center gap-2">
+              <input
+                type="number"
+                id="range-start"
+                value="1"
+                min="1"
+                max="1500"
+                oninput="onRangeInputChange()"
+                class="w-full py-2 px-3 rounded-xl bg-white dark:bg-[#121622] border border-slate-300 dark:border-slate-700 font-black text-center text-sm"
+              />
+              <span class="font-black text-slate-400">〜</span>
+              <input
+                type="number"
+                id="range-end"
+                value="1500"
+                min="1"
+                max="1500"
+                oninput="onRangeInputChange()"
+                class="w-full py-2 px-3 rounded-xl bg-white dark:bg-[#121622] border border-slate-300 dark:border-slate-700 font-black text-center text-sm"
+              />
+            </div>
+
+            <div id="config-pos-block" class="space-y-1.5 pt-1 border-t border-slate-200 dark:border-slate-800">
+              <div class="flex items-center justify-between text-[10px] font-black">
+                <span class="text-indigo-400"><i class="fa-solid fa-filter mr-1"></i>品詞絞り込み</span>
+                <span id="pos-filter-label" class="text-indigo-400">すべて</span>
+              </div>
+              <div class="grid grid-cols-5 gap-1">
+                <button type="button" id="pos-btn-all" onclick="selectPosFilter('all')" class="py-1.5 rounded-lg bg-indigo-600 text-white text-[10px] font-black cursor-pointer">全品詞</button>
+                <button
+                  type="button"
+                  id="pos-btn-動詞"
+                  onclick="selectPosFilter('動詞')"
+                  class="py-1.5 rounded-lg bg-white dark:bg-[#22283a] text-slate-600 dark:text-slate-300 text-[10px] font-bold cursor-pointer"
+                >
+                  動詞
+                </button>
+                <button
+                  type="button"
+                  id="pos-btn-名詞"
+                  onclick="selectPosFilter('名詞')"
+                  class="py-1.5 rounded-lg bg-white dark:bg-[#22283a] text-slate-600 dark:text-slate-300 text-[10px] font-bold cursor-pointer"
+                >
+                  名詞
+                </button>
+                <button
+                  type="button"
+                  id="pos-btn-形容詞"
+                  onclick="selectPosFilter('形容詞')"
+                  class="py-1.5 rounded-lg bg-white dark:bg-[#22283a] text-slate-600 dark:text-slate-300 text-[10px] font-bold cursor-pointer"
+                >
+                  形容詞
+                </button>
+                <button
+                  type="button"
+                  id="pos-btn-副詞"
+                  onclick="selectPosFilter('副詞')"
+                  class="py-1.5 rounded-lg bg-white dark:bg-[#22283a] text-slate-600 dark:text-slate-300 text-[10px] font-bold cursor-pointer"
+                >
+                  副詞
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-[#181d2c] border border-slate-200 dark:border-slate-800 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-black text-indigo-400"><i class="fa-regular fa-circle-question mr-1"></i>出題数</span>
+              <div class="flex items-center gap-1">
+                <input
+                  type="number"
+                  id="question-count-input"
+                  value="10"
+                  min="1"
+                  max="1500"
+                  oninput="syncCountFromInput(this.value)"
+                  class="w-16 py-1 px-2 rounded-lg bg-white dark:bg-[#121622] border border-slate-300 dark:border-slate-700 font-black text-center text-xs"
+                />
+                <span class="text-xs font-bold text-slate-400">問</span>
+              </div>
+            </div>
+            <input type="range" id="question-count-slider" min="10" max="200" step="5" value="10" oninput="syncCountFromSlider(this.value)" class="w-full accent-indigo-600 cursor-pointer" />
+            <div class="grid grid-cols-5 gap-1">
+              <button type="button" onclick="setQuickQuestionCount(10)" class="quick-count-btn py-1.5 rounded-lg bg-indigo-600 text-white text-[10px] font-black cursor-pointer">10問</button>
+              <button
+                type="button"
+                onclick="setQuickQuestionCount(20)"
+                class="quick-count-btn py-1.5 rounded-lg bg-white dark:bg-[#22283a] text-slate-500 dark:text-slate-300 text-[10px] font-bold cursor-pointer"
+              >
+                20問
+              </button>
+              <button
+                type="button"
+                onclick="setQuickQuestionCount(25)"
+                class="quick-count-btn py-1.5 rounded-lg bg-white dark:bg-[#22283a] text-slate-500 dark:text-slate-300 text-[10px] font-bold cursor-pointer"
+              >
+                25問
+              </button>
+              <button
+                type="button"
+                onclick="setQuickQuestionCount(50)"
+                class="quick-count-btn py-1.5 rounded-lg bg-white dark:bg-[#22283a] text-slate-500 dark:text-slate-300 text-[10px] font-bold cursor-pointer"
+              >
+                50問
+              </button>
+              <button
+                type="button"
+                onclick="setQuickQuestionCount(100)"
+                class="quick-count-btn py-1.5 rounded-lg bg-white dark:bg-[#22283a] text-slate-500 dark:text-slate-300 text-[10px] font-bold cursor-pointer"
+              >
+                100問
+              </button>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-[#181d2c] border border-slate-200 dark:border-slate-800 space-y-2">
+            <span class="text-[11px] font-black text-indigo-400 block"><i class="fa-solid fa-fire mr-1"></i>難易度（制限時間 / スピードボーナス対象）</span>
+            <div id="home-diff-container" class="grid grid-cols-5 gap-1"></div>
+            <p id="home-diff-desc" class="text-[10px] font-bold text-slate-400">制限時間10秒・ポイント1.0倍（標準出題）</p>
+          </div>
+
+          <button
+            type="button"
+            onclick="startQuiz('normal')"
+            class="w-full py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-sm sm:text-base shadow-lg shadow-indigo-600/25 flex items-center justify-center gap-2 transition active:scale-[0.98] cursor-pointer"
+          >
+            <i class="fa-solid fa-play"></i>
+            <span>この設定でスタート！</span>
+          </button>
+        </section>
+
+        <!-- ==================================================================== -->
+        <!-- 3. 苦手特訓（復習専用設定画面） -->
+        <!-- ==================================================================== -->
+        <section id="review-config-screen" class="hidden space-y-3">
+          <div class="flex items-center justify-between">
+            <button type="button" onclick="showStartScreen()" class="text-xs font-bold text-slate-400 hover:text-white flex items-center gap-1 cursor-pointer">
+              <i class="fa-solid fa-arrow-left"></i> ホームへ戻る
+            </button>
+            <h2 class="font-black text-sm text-rose-400">苦手特訓・復習設定</h2>
+            <span id="review-target-count-badge" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-rose-950 text-rose-300">対象: 0語</span>
+          </div>
+
+          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-[#181d2c] border border-slate-200 dark:border-slate-800 space-y-2">
+            <label class="text-[11px] font-black text-rose-400 block">抽出フィルター</label>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button type="button" id="rev-filter-btn-all_weak" onclick="selectReviewFilter('all_weak')" class="py-2 px-1 rounded-xl bg-rose-600 text-white font-black text-[11px] cursor-pointer">
+                苦手・未定着
+              </button>
+              <button
+                type="button"
+                id="rev-filter-btn-recent_miss"
+                onclick="selectReviewFilter('recent_miss')"
+                class="py-2 px-1 rounded-xl bg-white dark:bg-[#22283a] text-slate-300 font-bold text-[11px] cursor-pointer"
+              >
+                直近ミス優先
+              </button>
+              <button
+                type="button"
+                id="rev-filter-btn-low_accuracy"
+                onclick="selectReviewFilter('low_accuracy')"
+                class="py-2 px-1 rounded-xl bg-white dark:bg-[#22283a] text-slate-300 font-bold text-[11px] cursor-pointer"
+              >
+                正答率50%以下
+              </button>
+            </div>
+            <p id="rev-filter-desc" class="text-[10px] font-bold text-slate-400">ミス履歴がある未定着単語をすべて対象にします</p>
+          </div>
+
+          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-[#181d2c] border border-slate-200 dark:border-slate-800 space-y-2">
+            <label class="text-[11px] font-black text-rose-400 block">周回ルール</label>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button type="button" id="rev-order-btn-priority" onclick="selectReviewOrder('priority')" class="py-2 px-1 rounded-xl bg-rose-600 text-white font-black text-[11px] cursor-pointer">
+                弱点優先順
+              </button>
+              <button
+                type="button"
+                id="rev-order-btn-loop_unmastered"
+                onclick="selectReviewOrder('loop_unmastered')"
+                class="py-2 px-1 rounded-xl bg-white dark:bg-[#22283a] text-slate-300 font-bold text-[11px] cursor-pointer"
+              >
+                完璧周回
+              </button>
+              <button
+                type="button"
+                id="rev-order-btn-random"
+                onclick="selectReviewOrder('random')"
+                class="py-2 px-1 rounded-xl bg-white dark:bg-[#22283a] text-slate-300 font-bold text-[11px] cursor-pointer"
+              >
+                ランダム
+              </button>
+            </div>
+            <p id="rev-order-desc" class="text-[10px] font-bold text-slate-400">ミス回数が多い単語から優先して出題します</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div class="p-3 rounded-2xl bg-slate-50 dark:bg-[#181d2c] border border-slate-200 dark:border-slate-800 space-y-1">
+              <label class="text-[10px] font-black text-slate-400">出題方向</label>
+              <select id="review-direction-select" onchange="setQuizDirection(this.value)" class="w-full px-2 py-1.5 rounded-xl bg-white dark:bg-[#121622] border border-slate-700 font-bold text-xs">
+                <option value="en_ja">英単語 ➔ 日本語</option>
+                <option value="ja_en">日本語 ➔ 英単語</option>
+              </select>
+            </div>
+            <div class="p-3 rounded-2xl bg-slate-50 dark:bg-[#181d2c] border border-slate-200 dark:border-slate-800 space-y-1">
+              <label class="text-[10px] font-black text-slate-400">解答スタイル</label>
+              <div class="grid grid-cols-2 gap-1">
+                <button type="button" id="rev-mode-btn-choice" onclick="selectReviewQuizMode('choice')" class="py-1.5 rounded-lg bg-rose-600 text-white font-black text-[11px] cursor-pointer">
+                  4択
+                </button>
+                <button
+                  type="button"
+                  id="rev-mode-btn-typing"
+                  onclick="selectReviewQuizMode('typing')"
+                  class="py-1.5 rounded-lg bg-white dark:bg-[#22283a] text-slate-300 font-bold text-[11px] cursor-pointer"
+                >
+                  打ち込み
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div class="p-3 rounded-2xl bg-slate-50 dark:bg-[#181d2c] border border-slate-200 dark:border-slate-800 space-y-1">
+              <label class="text-[10px] font-black text-slate-400">範囲 (No.)</label>
+              <div class="flex items-center gap-1">
+                <input
+                  type="number"
+                  id="review-range-start"
+                  value="1"
+                  min="1"
+                  max="1500"
+                  oninput="updateReviewTargetPreview()"
+                  class="w-full py-1 rounded-lg bg-white dark:bg-[#121622] border border-slate-700 font-black text-center text-xs"
+                />
+                <span>〜</span>
+                <input
+                  type="number"
+                  id="review-range-end"
+                  value="1500"
+                  min="1"
+                  max="1500"
+                  oninput="updateReviewTargetPreview()"
+                  class="w-full py-1 rounded-lg bg-white dark:bg-[#121622] border border-slate-700 font-black text-center text-xs"
+                />
+              </div>
+            </div>
+            <div class="p-3 rounded-2xl bg-slate-50 dark:bg-[#181d2c] border border-slate-200 dark:border-slate-800 space-y-1">
+              <label class="text-[10px] font-black text-slate-400">最大出題数</label>
+              <div class="flex items-center gap-1">
+                <input
+                  type="number"
+                  id="review-count-input"
+                  value="20"
+                  min="1"
+                  max="1500"
+                  oninput="syncReviewCount(this.value)"
+                  class="w-full py-1 rounded-lg bg-white dark:bg-[#121622] border border-slate-700 font-black text-center text-xs"
+                />
+                <button type="button" onclick="setReviewQuickCount('all')" class="px-2 py-1 rounded-lg bg-[#22283a] text-[10px] font-black text-slate-300 shrink-0 cursor-pointer">全問</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-[#181d2c] border border-slate-200 dark:border-slate-800 space-y-1.5">
+            <label class="text-[10px] font-black text-slate-400">難易度</label>
+            <div id="review-diff-container" class="grid grid-cols-5 gap-1"></div>
+            <p id="review-diff-desc" class="text-[10px] font-bold text-slate-400">制限時間10秒・ポイント1.0倍（標準出題）</p>
+          </div>
+
+          <button
+            type="button"
+            onclick="startCustomReviewQuiz()"
+            class="w-full py-3.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-black text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <i class="fa-solid fa-fire"></i><span>苦手特訓を開始する！</span>
+          </button>
+        </section>
+
+        <!-- ==================================================================== -->
+        <!-- 4. クイズ実行画面（6891.pngの一時停止画面も完全再現） -->
+        <!-- ==================================================================== -->
+        <section id="quiz-screen" class="hidden relative">
+          <!-- ★ クイズ全体を一時停止カバー（写真6891.pngのUI完全再現） -->
+          <div id="pause-overlay" style="display: none" class="fixed inset-0 z-40 bg-[#0b0e17]/95 backdrop-blur-md flex-col items-center justify-center p-6">
+            <div class="w-full max-w-xs bg-[#121622] border border-slate-800 rounded-3xl p-6 text-center space-y-4 shadow-2xl">
+              <div class="w-14 h-14 rounded-full bg-indigo-950/80 border border-indigo-500/30 text-indigo-400 flex items-center justify-center mx-auto text-xl">
+                <i class="fa-solid fa-pause"></i>
+              </div>
+              <div class="space-y-1">
+                <h3 class="font-black text-lg text-white">一時停止中</h3>
+                <p class="text-xs font-bold text-slate-400">タイマーは一時停止されています</p>
+              </div>
+              <div class="space-y-2.5 pt-2">
+                <button
+                  type="button"
+                  onclick="togglePause()"
+                  class="w-full py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-sm flex items-center justify-center gap-2 shadow-lg cursor-pointer"
+                >
+                  <i class="fa-solid fa-play text-xs"></i>
+                  <span>クイズを再開する</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="forceQuit('config')"
+                  class="w-full py-3 rounded-2xl bg-[#1e2436] hover:bg-[#272f45] text-slate-200 font-black text-xs flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <i class="fa-solid fa-sliders text-slate-400"></i>
+                  <span>出題設定に戻る</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="forceQuit('home')"
+                  class="w-full py-3 rounded-2xl bg-[#1e2436] hover:bg-[#272f45] text-slate-200 font-black text-xs flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <i class="fa-solid fa-house text-slate-400"></i>
+                  <span>ホームに戻る</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col md:flex-row gap-4 items-stretch">
+            <!-- メイン問題エリア -->
+            <div class="flex-1 min-w-0 space-y-3 relative">
+              <!-- 上部バー（中断 / モードバッジ / 終了） -->
+              <div class="flex items-center justify-between gap-2">
+                <button
+                  type="button"
+                  onclick="togglePause()"
+                  class="py-1.5 px-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-[#1a1f2e] text-xs font-extrabold text-slate-400 hover:text-white flex items-center gap-1 cursor-pointer shrink-0"
+                >
+                  <i class="fa-solid fa-pause text-[10px]"></i><span>中断</span>
+                </button>
+
+                <div class="flex items-center justify-center gap-1.5 flex-wrap">
+                  <span id="quiz-mode-badge" class="px-3 py-0.5 rounded-full bg-indigo-950/90 border border-indigo-500/30 text-indigo-400 text-[10px] font-black"> 通常モード </span>
+                  <span
+                    id="quiz-coverage-live-badge"
+                    class="hidden px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-[10px] font-black whitespace-nowrap"
+                  ></span>
+                </div>
+
+                <button
+                  type="button"
+                  onclick="openQuitModal()"
+                  class="py-1.5 px-2.5 rounded-xl hover:bg-rose-950/40 text-xs font-extrabold text-slate-400 hover:text-rose-400 flex items-center gap-1 cursor-pointer shrink-0"
+                >
+                  <i class="fa-solid fa-xmark text-xs"></i><span>終了</span>
+                </button>
+              </div>
+
+              <!-- Q 1/10 ・ タイマー秒数 ・ SCORE -->
+              <div class="flex items-center justify-between text-xs font-black">
+                <div class="flex items-center gap-2">
+                  <span id="progress-text" class="text-slate-400">Q 1 / 10</span>
+                  <span id="combo-badge" class="hidden px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-400 text-[10px]"> 🔥<span id="combo-count">2</span> </span>
+                </div>
+                <span class="text-purple-400 flex items-center gap-1">
+                  <i class="fa-solid fa-clock text-[11px]"></i>
+                  <strong id="timer-sec">10</strong> s
+                </span>
+                <span id="score-text" class="text-indigo-400">SCORE: 0</span>
+              </div>
+
+              <!-- タイムバー -->
+              <div class="relative w-full h-2 bg-slate-200 dark:bg-[#23293d] rounded-full overflow-hidden">
+                <div id="timer-bar" class="h-full bg-gradient-to-r from-indigo-500 via-purple-400 to-indigo-300 transition-all duration-75" style="width: 100%"></div>
+                <div id="timer-marker-5s" class="absolute top-0 bottom-0 w-0.5 bg-amber-400 z-20" style="left: 50%"></div>
+                <div id="timer-marker-3s" class="absolute top-0 bottom-0 w-0.5 bg-rose-500 z-20" style="left: 70%"></div>
+                <div id="timer-marker-2s" class="hidden"></div>
+              </div>
+
+              <!-- 単語カード -->
+              <div class="relative p-5 rounded-2xl bg-slate-50 dark:bg-[#181d2c] border border-slate-200 dark:border-slate-800 text-center space-y-3">
+                <div class="flex items-center justify-center gap-2.5">
+                  <span id="word-no" class="text-xs font-black text-indigo-400">No. 1</span>
+                  <button type="button" id="quiz-bookmark-btn" onclick="toggleCurrentWordBookmark()" class="text-slate-400 hover:text-amber-400 transition cursor-pointer" title="My単語帳に登録">
+                    <i id="quiz-bookmark-icon" class="fa-regular fa-star text-sm"></i>
+                  </button>
+                  <span id="word-pos" class="px-2.5 py-0.5 rounded-full bg-purple-950/90 border border-purple-500/30 text-purple-300 text-[10px] font-black">動詞</span>
+                </div>
+
+                <div class="flex items-center justify-center gap-2.5">
+                  <h2 id="word-text" class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight break-words">create</h2>
+                  <button
+                    type="button"
+                    onclick="playSpeech()"
+                    class="w-9 h-9 rounded-full bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-400 flex items-center justify-center shrink-0 transition cursor-pointer"
+                  >
+                    <i class="fa-solid fa-volume-high text-xs"></i>
+                  </button>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5 pt-1">
+                  <button
+                    type="button"
+                    id="prev-btn"
+                    onclick="prevQuestion()"
+                    class="py-2 rounded-xl bg-slate-200/80 dark:bg-[#23293d] hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 font-black text-xs flex items-center justify-center gap-1 disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
+                  >
+                    <i class="fa-solid fa-chevron-left text-[10px]"></i><span>前へ</span>
+                  </button>
+                  <button
+                    type="button"
+                    id="next-btn"
+                    onclick="nextQuestion()"
+                    class="py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs flex items-center justify-center gap-1 disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
+                  >
+                    <span>次へ</span><i class="fa-solid fa-chevron-right text-[10px]"></i>
+                  </button>
+                </div>
+
+                <div class="flex items-center justify-center gap-2 pt-0.5">
+                  <span id="word-kana" class="text-xs font-bold text-slate-400">[ カタカナ非表示 ]</span>
+                  <button
+                    type="button"
+                    id="quiz-kana-toggle-btn"
+                    onclick="toggleKanaInQuiz()"
+                    class="px-2 py-0.5 rounded-md bg-slate-200 dark:bg-[#23293d] text-[10px] font-bold text-slate-400 hover:text-white cursor-pointer"
+                  >
+                    <i class="fa-solid fa-eye-slash mr-0.5"></i>読みOFF
+                  </button>
+                </div>
+
+                <p id="typing-hint" class="hidden text-xs font-extrabold text-indigo-400"></p>
+              </div>
+
+              <!-- 4択選択肢 -->
+              <div id="options-container" class="space-y-2"></div>
+
+              <!-- スペル打ち込みフォーム -->
+              <form id="typing-container" onsubmit="submitTypingAnswer(event)" class="hidden space-y-2">
+                <input
+                  type="text"
+                  id="typing-input"
+                  autocomplete="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  placeholder="英単語スペルを入力..."
+                  class="w-full px-4 py-3.5 rounded-2xl bg-white dark:bg-[#181d2c] border-2 border-indigo-500/60 focus:border-indigo-500 outline-none font-black text-center text-lg"
+                />
+                <button type="submit" class="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-sm cursor-pointer">解答を確定する (Enter)</button>
+              </form>
+
+              <!-- 正誤フィードバック ＋ AI解説トリガー -->
+              <div id="feedback-box" class="hidden p-3 rounded-2xl text-xs font-black flex items-center justify-between gap-2">
+                <span id="feedback-text" class="min-w-0 break-words"></span>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    id="quiz-ai-explain-btn"
+                    onclick="triggerQuizAiExplanation()"
+                    class="px-2.5 py-1 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-[10px] font-black flex items-center gap-1 shadow-sm transition cursor-pointer"
+                  >
+                    <i class="fa-solid fa-wand-magic-sparkles text-[9px]"></i><span>AI解説</span>
+                  </button>
+                  <span id="auto-next-countdown" class="hidden text-[10px] px-2 py-0.5 rounded-full bg-black/25"> <span id="auto-next-sec">2</span>秒 </span>
+                </div>
+              </div>
+
+              <!-- スマホ用 AI解説表示エリア -->
+              <div id="quiz-ai-mobile-box" class="hidden rounded-2xl bg-gradient-to-br from-[#161b2e] to-[#121622] border border-indigo-500/40 p-3 text-left space-y-2"></div>
+
+              <!-- スマホ用 類義語アコーディオン（解答後のみ表示） -->
+              <details id="synonyms-container" class="hidden rounded-2xl bg-slate-50 dark:bg-[#181d2c] border border-slate-200 dark:border-slate-800 p-3">
+                <summary class="text-xs font-black text-indigo-400 cursor-pointer select-none flex items-center justify-between">
+                  <span><i class="fa-solid fa-diagram-project mr-1.5"></i>類義語・関連語＆辞書リンク</span>
+                  <span class="text-[10px] text-slate-400">タップで開閉</span>
+                </summary>
+                <div id="synonyms-list" class="mt-2 flex flex-wrap gap-1.5"></div>
+              </details>
+              <!-- ★ここまで差し替え -->
+            </div>
+
+            <!-- PCワイド用 類義語サイドパネル（解答確定後のみ表示） -->
+            <aside id="synonyms-side-panel" class="hidden w-68 shrink-0 rounded-2xl bg-slate-50 dark:bg-[#181d2c] border border-slate-200 dark:border-slate-800 p-3.5 flex-col">
+              <div class="flex items-center gap-1.5 pb-2 mb-2 border-b border-slate-200 dark:border-slate-800">
+                <i class="fa-solid fa-diagram-project text-indigo-400 text-xs"></i>
+                <h3 class="font-black text-xs text-slate-700 dark:text-slate-200">類義語・関連ニュアンス</h3>
+              </div>
+              <div id="synonyms-side-list" class="flex-1 overflow-y-auto custom-scrollbar space-y-2 text-left"></div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ==================================================================== -->
+        <!-- 6. フラッシュカード実行画面 -->
+        <!-- ==================================================================== -->
+        <section id="flashcard-screen" class="hidden relative space-y-4">
+          <!-- フラッシュカード用一時停止オーバーレイ -->
+          <div id="fc-pause-overlay" style="display: none" class="fixed inset-0 z-40 bg-[#0b0e17]/95 backdrop-blur-md flex-col items-center justify-center p-6">
+            <div class="w-full max-w-xs bg-[#121622] border border-slate-800 rounded-3xl p-6 text-center space-y-4 shadow-2xl">
+              <div class="w-14 h-14 rounded-full bg-indigo-950/80 border border-indigo-500/30 text-indigo-400 flex items-center justify-center mx-auto text-xl">
+                <i class="fa-solid fa-pause"></i>
+              </div>
+              <div class="space-y-1">
+                <h3 class="font-black text-lg text-white">一時停止中</h3>
+                <p class="text-xs font-bold text-slate-400">タイマーは一時停止されています</p>
+              </div>
+              <div class="space-y-2.5 pt-2">
+                <button
+                  type="button"
+                  onclick="toggleFlashcardPause()"
+                  class="w-full py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-sm flex items-center justify-center gap-2 shadow-lg cursor-pointer"
+                >
+                  <i class="fa-solid fa-play text-xs"></i>
+                  <span>フラッシュカードを再開する</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="forceFlashcardQuit('config')"
+                  class="w-full py-3 rounded-2xl bg-[#1e2436] hover:bg-[#272f45] text-slate-200 font-black text-xs flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <i class="fa-solid fa-sliders text-slate-400"></i>
+                  <span>出題設定に戻る</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="forceFlashcardQuit('home')"
+                  class="w-full py-3 rounded-2xl bg-[#1e2436] hover:bg-[#272f45] text-slate-200 font-black text-xs flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <i class="fa-solid fa-house text-slate-400"></i>
+                  <span>ホームに戻る</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <button
+              type="button"
+              onclick="toggleFlashcardPause()"
+              class="py-1.5 px-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-[#1a1f2e] text-xs font-extrabold text-slate-400 hover:text-white flex items-center gap-1 cursor-pointer"
+            >
+              <i class="fa-solid fa-pause text-[10px]"></i><span>一時停止</span>
+            </button>
+
+            <div class="flex items-center justify-center gap-1.5 flex-wrap">
+              <span id="fc-progress-text" class="text-xs font-black text-indigo-400">1 / 10</span>
+              <span id="fc-mode-badge" class="px-2 py-0.5 rounded-full bg-indigo-950/90 border border-indigo-500/30 text-indigo-400 text-[10px] font-black">フラッシュカード</span>
+              <span id="fc-coverage-live-badge" class="hidden px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-[10px] font-black whitespace-nowrap"></span>
+            </div>
+
+            <div class="w-16"></div>
+          </div>
+
+          <!-- タイマープログレスバー -->
+          <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
+            <div id="fc-timer-bar" class="h-full bg-indigo-500 transition-all duration-75" style="width: 100%"></div>
+          </div>
+
+          <!-- カード本体 (タップまたはSpaceキーで裏表反転) -->
+          <div
+            id="fc-card-container"
+            onclick="flipFlashcard()"
+            class="w-full min-h-[320px] sm:min-h-[380px] p-6 rounded-3xl bg-gradient-to-br from-[#181d2c] to-[#121622] border border-slate-700/80 shadow-2xl flex flex-col justify-between cursor-pointer transition active:scale-[0.99] select-none"
+          >
+            <div class="flex items-center justify-between">
+              <span id="fc-word-no" class="text-xs font-black text-indigo-400">No. 1</span>
+              <div class="flex items-center gap-2">
+                <span id="fc-pos-badge" class="px-2.5 py-0.5 rounded-lg bg-indigo-500/20 text-indigo-300 font-bold text-xs">名詞</span>
+                <button
+                  type="button"
+                  onclick="
+                    event.stopPropagation();
+                    playFlashcardSpeech();
+                  "
+                  class="w-8 h-8 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white flex items-center justify-center text-xs"
+                >
+                  <i class="fa-solid fa-volume-high"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- 表面 / 裏面コンテンツ -->
+            <div class="my-auto py-6 text-center space-y-4">
+              <div id="fc-front-content" class="space-y-2">
+                <div id="fc-word-text" class="text-3xl sm:text-4xl font-black text-white tracking-wide">apple</div>
+                <div id="fc-kana-text" class="text-sm font-bold text-slate-400">アップル</div>
+                <div class="text-[11px] font-bold text-indigo-400/80 pt-2"><i class="fa-solid fa-hand-pointer mr-1"></i>タップ or Spaceキーで裏面（日本語訳）へ</div>
+              </div>
+
+              <div id="fc-back-content" class="hidden space-y-3">
+                <div id="fc-meaning-text" class="text-2xl sm:text-3xl font-bold text-white">リンゴ</div>
+                <button
+                  type="button"
+                  onclick="
+                    event.stopPropagation();
+                    openFlashcardAiExplanation();
+                  "
+                  class="px-3 py-1.5 rounded-xl bg-purple-600/30 hover:bg-purple-600/50 border border-purple-500/40 text-purple-300 text-xs font-black inline-flex items-center gap-1.5"
+                >
+                  <i class="fa-solid fa-wand-magic-sparkles"></i> AI単語解説を見る
+                </button>
+              </div>
+            </div>
+
+            <div class="text-center text-[10px] font-bold text-slate-500">※フラッシュカードモードはポイント加算対象外（0pt）です</div>
+          </div>
+
+          <!-- 裏面表示後の2択判定ボタン -->
+          <div id="fc-action-buttons" class="hidden grid grid-cols-2 gap-3">
+            <button
+              type="button"
+              onclick="answerFlashcard(false)"
+              class="py-4 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-black text-sm flex items-center justify-center gap-2 shadow-lg cursor-pointer"
+            >
+              <i class="fa-solid fa-xmark"></i> まだ（不正解扱い / ←キー）
+            </button>
+            <button
+              type="button"
+              onclick="answerFlashcard(true)"
+              class="py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm flex items-center justify-center gap-2 shadow-lg cursor-pointer"
+            >
+              <i class="fa-solid fa-check"></i> 覚えた（正解扱い / →キー）
+            </button>
+          </div>
+        </section>
+        <section id="result-screen" class="hidden p-2 text-center space-y-4">
+          <div id="result-icon-bg" class="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto text-3xl bg-indigo-600/20 text-indigo-400">
+            <i id="result-icon" class="fa-solid fa-trophy"></i>
+          </div>
+
+          <div class="space-y-1">
+            <p class="text-[10px] font-black tracking-widest text-indigo-400">SESSION RESULT</p>
+            <h2 id="final-score" class="text-3xl font-black">10 / 10</h2>
+            <p id="result-range-info" class="text-xs font-bold text-slate-400">獲得ポイント: +0 pt</p>
+          </div>
+
+          <div id="result-combo-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 text-amber-400 text-xs font-black">
+            <i class="fa-solid fa-fire"></i>
+            <span>最大連続コンボ: <strong id="max-combo-num">0</strong> COMBO</span>
+          </div>
+
+          <p id="result-comment" class="text-xs font-bold text-slate-300 bg-[#181d2c] p-3.5 rounded-2xl border border-slate-800"></p>
+
+          <div class="space-y-2">
+            <button
+              type="button"
+              id="result-ai-passage-btn"
+              onclick="openAiPassageModal('session')"
+              class="hidden w-full py-3 rounded-2xl bg-gradient-to-r from-indigo-600 via-purple-600 to-fuchsia-600 hover:brightness-110 text-white font-black text-xs sm:text-sm shadow-lg shadow-indigo-600/25 flex items-center justify-center gap-1.5 cursor-pointer"
+            >
+              <i class="fa-solid fa-wand-magic-sparkles"></i><span>今回ミスした単語でAI長文を作る（ミニ / 長め）</span>
+            </button>
+            <button
+              type="button"
+              id="result-review-btn"
+              onclick="handleResultReviewClick()"
+              class="w-full py-3 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-black text-xs sm:text-sm cursor-pointer"
+            >
+              <i class="fa-solid fa-rotate-right mr-1"></i><span id="result-review-btn-text">今回間違えた単語だけすぐ復習</span>
+            </button>
+            <button
+              type="button"
+              id="result-retry-btn"
+              onclick="handleResultRetryClick()"
+              class="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs sm:text-sm cursor-pointer"
+            >
+              <i class="fa-solid fa-play mr-1"></i><span id="result-retry-btn-text">同じ条件でもう1セット挑戦！</span>
+            </button>
+
+            <div class="pt-1">
+              <button type="button" id="result-quick-config-toggle" onclick="toggleResultQuickConfig()" class="text-[11px] font-bold text-indigo-400 hover:underline cursor-pointer">
+                <i class="fa-solid fa-sliders mr-1"></i><span id="result-quick-config-toggle-text">出題数・難易度・方向を変更</span>
+              </button>
+              <div id="result-quick-config" class="hidden mt-2 p-3 rounded-2xl bg-[#181d2c] border border-slate-800 text-left space-y-2.5">
+                <select id="direction-select-result" onchange="setQuizDirection(this.value)" class="w-full px-2.5 py-1.5 rounded-xl bg-[#121622] border border-slate-700 font-bold text-xs">
+                  <option value="en_ja">英単語 ➔ 日本語</option>
+                  <option value="ja_en">日本語 ➔ 英単語</option>
+                </select>
+                <div>
+                  <div class="flex justify-between text-[10px] font-black text-slate-400 mb-1"><span>出題数</span><span id="result-count-display" class="text-indigo-400">10問</span></div>
+                  <input type="range" id="result-count-slider" min="5" max="200" step="5" value="10" oninput="syncResultCount(this.value)" class="w-full accent-indigo-600 cursor-pointer" />
+                </div>
+                <div id="result-diff-container" class="grid grid-cols-5 gap-1"></div>
+                <div id="result-fc-config" class="hidden space-y-2.5">
+                  <div>
+                    <div class="text-[10px] font-black text-slate-400 mb-1">範囲（開始 No. 〜 終了 No.）</div>
+                    <div class="grid grid-cols-2 gap-2">
+                      <input
+                        type="number"
+                        id="result-fc-range-start"
+                        min="1"
+                        max="1900"
+                        value="1"
+                        class="w-full px-2.5 py-1.5 rounded-xl bg-[#121622] border border-slate-700 font-bold text-xs text-center text-white"
+                      />
+                      <input
+                        type="number"
+                        id="result-fc-range-end"
+                        min="1"
+                        max="1900"
+                        value="1900"
+                        class="w-full px-2.5 py-1.5 rounded-xl bg-[#121622] border border-slate-700 font-bold text-xs text-center text-white"
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <div class="text-[10px] font-black text-slate-400 mb-1">出題順</div>
+                    <div class="grid grid-cols-2 gap-1.5">
+                      <button
+                        type="button"
+                        id="result-fc-order-random"
+                        onclick="setResultFlashcardOrder('random')"
+                        class="py-1.5 rounded-xl bg-indigo-600 text-white font-black text-xs cursor-pointer"
+                      >
+                        完全ランダム
+                      </button>
+                      <button
+                        type="button"
+                        id="result-fc-order-cover"
+                        onclick="setResultFlashcardOrder('cover_all')"
+                        class="py-1.5 rounded-xl bg-[#121622] border border-slate-700 text-slate-300 font-bold text-xs cursor-pointer"
+                      >
+                        網羅(1周)
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button
+                type="button"
+                id="result-config-btn"
+                onclick="handleResultConfigClick()"
+                class="py-2.5 rounded-xl bg-[#181d2c] border border-slate-800 text-xs font-bold text-slate-300 cursor-pointer"
+              >
+                出題設定へ
+              </button>
+              <button type="button" onclick="showStartScreen()" class="py-2.5 rounded-xl bg-[#181d2c] border border-slate-800 text-xs font-bold text-slate-300 cursor-pointer">ホームへ戻る</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <footer class="text-center text-[11px] font-bold text-slate-500 py-4">英単語ターゲット1900（6訂版） 学習サポート</footer>
+    </main>
+
+    <!-- ======================================================================== -->
+    <!-- モーダル群 -->
+    <!-- ======================================================================== -->
+
+    <!-- 1. 終了確認モーダル（style.display制御で100%動作） -->
+    <div id="quit-modal" style="display: none" class="fixed inset-0 z-50 bg-black/80 items-center justify-center p-4">
+      <div class="w-full max-w-xs bg-[#121622] rounded-3xl p-5 border border-slate-800 text-center space-y-3 shadow-2xl">
+        <div class="w-12 h-12 rounded-2xl bg-rose-500/15 text-rose-400 flex items-center justify-center mx-auto text-lg">
+          <i class="fa-solid fa-door-open"></i>
+        </div>
+        <h3 class="font-black text-base text-white">クイズを終了しますか？</h3>
+        <p class="text-xs font-bold text-slate-400">ここまでの獲得ポイントと履歴は保存されています。</p>
+        <div class="space-y-2 pt-1">
+          <button type="button" onclick="closeQuitModal()" class="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs cursor-pointer">▶ クイズを続ける</button>
+          <button type="button" onclick="forceQuit('config')" class="w-full py-2.5 rounded-2xl bg-[#1e2436] hover:bg-[#272f45] text-slate-200 font-bold text-xs cursor-pointer">出題設定に戻る</button>
+          <button type="button" onclick="forceQuit('home')" class="w-full py-2.5 rounded-2xl bg-[#1e2436] hover:bg-[#272f45] text-rose-400 font-bold text-xs cursor-pointer">ホームに戻る</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. スコアアタックモーダル -->
+    <div id="score-attack-modal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+      <div class="w-full max-w-sm bg-[#121622] rounded-3xl p-5 border border-slate-800 space-y-4">
+        <div class="flex items-center justify-between">
+          <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-400 text-[10px] font-black">60 SECONDS OFFICIAL</span>
+          <button type="button" onclick="closeScoreAttackModal()" class="text-slate-400 hover:text-white cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="text-center space-y-1">
+          <h3 class="font-black text-lg text-white">スコアアタック公式戦</h3>
+          <p class="text-xs font-bold text-slate-400">No.1〜1500全範囲・60秒制限・4択・天賦(2.4倍)固定</p>
+        </div>
+        <div class="p-3 rounded-2xl bg-[#181d2c] border border-slate-800 flex justify-between text-xs font-black">
+          <span class="text-amber-400">あなたの自己ベスト:</span>
+          <span id="sa-personal-best" class="text-amber-400">0 pt</span>
+        </div>
+        <button
+          type="button"
+          onclick="
+            closeScoreAttackModal();
+            startScoreAttackMode();
+          "
+          class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 to-rose-500 text-white font-black text-sm cursor-pointer"
+        >
+          <i class="fa-solid fa-bolt mr-1"></i>60秒チャレンジ開始！
+        </button>
+      </div>
+    </div>
+
+    <!-- 苦手単語一覧モーダル -->
+    <div id="weak-words-modal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4" onclick="closeWeakWordsModal()">
+      <div class="w-full max-w-md bg-[#121622] border border-slate-800 rounded-3xl p-4 shadow-2xl space-y-3" onclick="event.stopPropagation()">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-fire text-rose-400 text-sm"></i>
+            <h3 class="text-sm font-black text-white">苦手単語一覧</h3>
+          </div>
+          <button
+            type="button"
+            onclick="closeWeakWordsModal()"
+            class="w-7 h-7 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center text-xs cursor-pointer"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div class="flex rounded-xl bg-slate-900/80 p-1 border border-slate-800 text-xs font-bold">
+          <button
+            type="button"
+            id="weak-modal-tab-quiz"
+            onclick="switchWeakModalTab('quiz')"
+            class="flex-1 py-1.5 rounded-lg bg-indigo-600 text-white font-black text-center transition cursor-pointer"
+          >
+            4択・スペル
+          </button>
+          <button
+            type="button"
+            id="weak-modal-tab-flash"
+            onclick="switchWeakModalTab('flash')"
+            class="flex-1 py-1.5 rounded-lg text-slate-400 hover:text-white font-bold text-center transition cursor-pointer"
+          >
+            フラッシュカード
+          </button>
+        </div>
+        <div id="weak-words-modal-list" class="max-h-72 overflow-y-auto space-y-1.5 pr-1"></div>
+        <button
+          id="weak-words-modal-start-btn"
+          type="button"
+          onclick="startWeakModalReview()"
+          class="w-full py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-black text-xs flex items-center justify-center gap-1.5 shadow-md transition cursor-pointer"
+        >
+          <i class="fa-solid fa-bolt"></i><span id="weak-words-modal-start-btn-text">4択・スペルで復習スタート</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="srs-config-modal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+      <div class="w-full max-w-md bg-[#121622] rounded-3xl p-5 border border-slate-800 space-y-4 relative">
+        <button
+          type="button"
+          onclick="closeSrsConfigModal()"
+          class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#1e2436] text-slate-400 hover:text-white flex items-center justify-center cursor-pointer"
+        >
+          <i class="fa-solid fa-xmark text-xs"></i>
+        </button>
+
+        <div class="text-center space-y-1.5 pt-1">
+          <div class="w-11 h-11 rounded-2xl bg-emerald-950/90 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mx-auto text-lg">
+            <i class="fa-solid fa-calendar-check"></i>
+          </div>
+          <h3 class="font-black text-base sm:text-lg text-white">忘却曲線（SRS）間隔設定</h3>
+          <p class="text-[11px] font-bold text-slate-400">連続正解したときの次回復習までの日数を設定します</p>
+        </div>
+
+        <div class="space-y-2 text-left">
+          <label class="text-[11px] font-black text-slate-400 block">おすすめプリセット</label>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" onclick="applySrsPreset('standard')" class="p-2.5 rounded-2xl bg-[#181d2c] hover:border-emerald-500 border border-slate-800 text-center transition cursor-pointer">
+              <div class="font-black text-xs text-white">標準</div>
+              <div class="text-[10px] font-bold text-slate-400 mt-0.5">1→3→7→14→30</div>
+            </button>
+            <button type="button" onclick="applySrsPreset('short')" class="p-2.5 rounded-2xl bg-[#181d2c] hover:border-emerald-500 border border-slate-800 text-center transition cursor-pointer">
+              <div class="font-black text-xs text-white">短期</div>
+              <div class="text-[10px] font-bold text-slate-400 mt-0.5">1→2→4→7→14</div>
+            </button>
+            <button type="button" onclick="applySrsPreset('long')" class="p-2.5 rounded-2xl bg-[#181d2c] hover:border-emerald-500 border border-slate-800 text-center transition cursor-pointer">
+              <div class="font-black text-xs text-white">長期</div>
+              <div class="text-[10px] font-bold text-slate-400 mt-0.5">1→4→10→25→60</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-1.5 text-left">
+          <label for="srs-custom-input" class="text-[11px] font-black text-slate-400 block">カスタム日数（半角カンマ区切り）</label>
+          <input
+            type="text"
+            id="srs-custom-input"
+            value="1, 3, 7, 14, 30"
+            placeholder="例: 1, 3, 7, 14, 30"
+            class="w-full px-3.5 py-3 rounded-2xl bg-[#1e2436] border border-slate-700 focus:border-emerald-500 outline-none font-black text-sm text-white"
+          />
+          <p class="text-[10px] font-bold text-slate-400">※間違えた単語はステージ0（当日中に再復習）に戻ります。</p>
+        </div>
+
+        <button type="button" onclick="saveSrsConfig()" class="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm shadow-lg transition cursor-pointer">
+          この間隔で保存する
+        </button>
+      </div>
+    </div>
+
+    <!-- 4. ポイント計算の仕組み＆推奨設定モーダル（写真6890.png完全再現） -->
+    <div id="guide-modal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+      <div class="w-full max-w-md bg-[#121622] rounded-3xl p-5 border border-slate-800 space-y-3.5 max-h-[88vh] flex flex-col relative">
+        <button
+          type="button"
+          onclick="closeGuideModal()"
+          class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#1e2436] text-slate-400 hover:text-white flex items-center justify-center cursor-pointer"
+        >
+          <i class="fa-solid fa-xmark text-xs"></i>
+        </button>
+
+        <div class="text-center space-y-1.5 pt-1 shrink-0">
+          <div class="w-11 h-11 rounded-2xl bg-indigo-950/90 border border-indigo-500/30 text-indigo-400 flex items-center justify-center mx-auto text-lg">
+            <i class="fa-solid fa-calculator"></i>
+          </div>
+          <h3 class="font-black text-lg text-white">ポイント計算の仕組み</h3>
+          <p class="text-[11px] font-bold text-slate-400">反射スピード × 難易度 × 連続コンボで高得点！</p>
+        </div>
+
+        <div class="overflow-y-auto custom-scrollbar space-y-3 text-xs pr-1">
+          <!-- 1問あたりの獲得ポイント計算式 -->
+          <div class="p-3.5 rounded-2xl bg-[#181b2e] border border-indigo-500/40 text-center space-y-1">
+            <div class="text-[10px] font-bold text-slate-400">1問あたりの獲得ポイント計算式</div>
+            <div class="font-black text-xs sm:text-sm text-indigo-300">速度基礎点 × 難易度倍率 × コンボ倍率 × スタイル</div>
+          </div>
+
+          <!-- ① 解答スピードボーナス -->
+          <div class="p-3.5 rounded-2xl bg-[#181d2c] border border-slate-800 space-y-1.5">
+            <div class="font-black text-xs text-amber-400 flex items-center gap-1.5"><i class="fa-solid fa-bolt"></i> ① 解答スピード基礎点</div>
+            <div class="flex justify-between font-bold text-[11px]">
+              <span class="text-slate-300">・2.0秒以下（神速ボーナス）</span>
+              <span class="text-indigo-400 font-black">25 pt</span>
+            </div>
+            <div class="flex justify-between font-bold text-[11px]">
+              <span class="text-slate-300">・2.1〜3.0秒（赤線より手前）</span>
+              <span class="text-indigo-400 font-black">15 pt</span>
+            </div>
+            <div class="flex justify-between font-bold text-[11px]">
+              <span class="text-slate-300">・3.1〜5.0秒（黄線より手前）</span>
+              <span class="text-sky-400 font-black">10 pt</span>
+            </div>
+            <div class="flex justify-between font-bold text-[11px]">
+              <span class="text-slate-300">・5.1秒以降の正解</span>
+              <span class="text-slate-400 font-black">8 pt</span>
+            </div>
+          </div>
+
+          <!-- ② 難易度倍率 ＆ ③ コンボ倍率 -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="p-3 rounded-2xl bg-[#181d2c] border border-slate-800 space-y-1 text-[11px] font-bold">
+              <div class="font-black text-rose-400 mb-1">② 難易度倍率</div>
+              <div class="flex justify-between"><span class="text-slate-300">基礎 (10秒):</span><span class="text-white font-black">1.0倍</span></div>
+              <div class="flex justify-between"><span class="text-slate-300">応用 (5秒):</span><span class="text-white font-black">1.5倍</span></div>
+              <div class="flex justify-between"><span class="text-slate-300">発展 (2秒):</span><span class="text-white font-black">1.8倍</span></div>
+              <div class="flex justify-between"><span class="text-slate-300">天賦 (2秒):</span><span class="text-white font-black">2.4倍</span></div>
+              <div class="flex justify-between"><span class="text-slate-300">極 (2秒):</span><span class="text-rose-400 font-black">3.2倍</span></div>
+            </div>
+
+            <div class="p-3 rounded-2xl bg-[#181d2c] border border-slate-800 space-y-1 text-[11px] font-bold">
+              <div class="font-black text-amber-400 mb-1">③ コンボ倍率</div>
+              <div class="flex justify-between"><span class="text-slate-300">3連続〜:</span><span class="text-white font-black">1.1倍</span></div>
+              <div class="flex justify-between"><span class="text-slate-300">11連続〜:</span><span class="text-white font-black">1.5倍</span></div>
+              <div class="flex justify-between"><span class="text-slate-300">21連続〜:</span><span class="text-white font-black">2.0倍</span></div>
+              <div class="flex justify-between"><span class="text-slate-300">31連続〜:</span><span class="text-white font-black">3.0倍</span></div>
+              <div class="flex justify-between"><span class="text-slate-300">50連続〜:</span><span class="text-amber-400 font-black">5.0倍</span></div>
+            </div>
+          </div>
+
+          <!-- 獲得ポイントの具体例 -->
+          <div class="p-3.5 rounded-2xl bg-emerald-950/35 border border-emerald-500/40 space-y-1.5">
+            <div class="font-black text-xs text-emerald-400 flex items-center gap-1.5"><i class="fa-solid fa-lightbulb"></i> 獲得ポイントの具体例</div>
+            <p class="text-[11px] font-bold text-slate-300 leading-relaxed">難易度「応用 (1.5倍)」で11コンボ中 (1.5倍) に、2秒以下 (25pt) で即答した場合：</p>
+            <div class="font-black text-xs text-emerald-400">25 × 1.5 × 1.5 = 56 pt（1問で獲得！）</div>
+          </div>
+
+          <!-- ワンタップ推奨設定 -->
+          <div class="space-y-1.5 pt-1">
+            <div class="font-black text-[11px] text-slate-400">🎯 ワンタップ推奨設定プリセット</div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="applyRecommendedPlan('royal')" class="p-2.5 rounded-xl bg-[#181d2c] hover:border-indigo-500 border border-slate-800 text-left cursor-pointer">
+                <div class="font-black text-[11px] text-indigo-400">① 王道1周網羅</div>
+                <div class="text-[10px] text-slate-400">網羅1周 / 25問 / 応用</div>
+              </button>
+              <button type="button" onclick="applyRecommendedPlan('weak')" class="p-2.5 rounded-xl bg-[#181d2c] hover:border-rose-500 border border-slate-800 text-left cursor-pointer">
+                <div class="font-black text-[11px] text-rose-400">② 弱点集中特訓</div>
+                <div class="text-[10px] text-slate-400">弱点プール / 20問 / 基礎</div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" onclick="closeGuideModal()" class="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-sm shrink-0 cursor-pointer">閉じる</button>
+      </div>
+    </div>
+    <!-- 10. このアプリについてモーダル -->
+    <div id="about-modal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+      <div class="w-full max-w-md bg-[#121622] rounded-3xl p-5 border border-slate-800 space-y-3.5 max-h-[88vh] flex flex-col relative">
+        <button
+          type="button"
+          onclick="closeAboutModal()"
+          class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#1e2436] text-slate-400 hover:text-white flex items-center justify-center cursor-pointer"
+        >
+          <i class="fa-solid fa-xmark text-xs"></i>
+        </button>
+
+        <div class="text-center space-y-1.5 pt-1 shrink-0">
+          <div class="w-11 h-11 rounded-2xl bg-indigo-950/90 border border-indigo-500/30 text-indigo-400 flex items-center justify-center mx-auto text-lg">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <h3 class="font-black text-lg text-white">このアプリについて</h3>
+          <p class="text-[11px] font-bold text-slate-400">入試長文で迷わない「3秒以内の反射語彙力」を鍛える学習ツール</p>
+        </div>
+
+        <div class="overflow-y-auto custom-scrollbar space-y-3 text-left pr-1">
+          <!-- コンセプト -->
+          <div class="p-3.5 rounded-2xl bg-[#181b2e] border border-indigo-500/40 space-y-1.5">
+            <div class="font-black text-xs text-indigo-300 flex items-center gap-1.5"><i class="fa-solid fa-bolt text-indigo-400"></i> コンセプト：3秒以内の即答トレーニング</div>
+            <p class="text-[11px] font-bold text-slate-300 leading-relaxed">
+              受験英語で最も重要なのは「単語を見て意味が浮かぶまでのスピード」です。2秒・3秒以内の反射解答にボーナスを与える設計で、実戦的な処理速度を身につけます。
+            </p>
+          </div>
+
+          <!-- 主な学習モード -->
+          <div class="p-3.5 rounded-2xl bg-[#181d2c] border border-slate-800 space-y-1.5">
+            <div class="font-black text-xs text-sky-400 flex items-center gap-1.5"><i class="fa-solid fa-layer-group"></i> 主な学習モード</div>
+            <ul class="space-y-1.5 text-[11px] font-bold text-slate-300 leading-relaxed">
+              <li>・<strong class="text-white">カスタム演習</strong>：範囲・品詞・4択／スペル入力・出題順（ランダム／1周網羅／弱点プール）を自由に設定</li>
+              <li>・<strong class="text-white">忘却曲線（SRS）復習</strong>：記憶の定着度に合わせて最適なタイミングで自動出題</li>
+              <li>・<strong class="text-white">スコアアタック</strong>：60秒間・問題数無制限・天賦モード（2.4倍）で限界に挑む公式戦</li>
+              <li>・<strong class="text-white">全単語リファレンス</strong>：全単語の検索・音声再生・My単語帳登録・個別テスト</li>
+              <li>・<strong class="text-white">GeminiによるAI解説機能[例文や単語の解説など]</strong>：全単語リファレンス使用中やテストを一時中断しじっくり確認することができる。</li>
+            </ul>
+          </div>
+
+          <!-- データ保存とマルチデバイス同期 -->
+          <div class="p-3.5 rounded-2xl bg-[#181d2c] border border-slate-800 space-y-1.5">
+            <div class="font-black text-xs text-emerald-400 flex items-center gap-1.5"><i class="fa-solid fa-cloud-arrow-up"></i> データ保存とマルチデバイス同期</div>
+            <p class="text-[11px] font-bold text-slate-300 leading-relaxed">
+              ログインなしでもブラウザに自動保存されます。アカウントログインすると、PC・iPad・スマホ間でのデータ同期やメンバーランキングへの参加が可能です。
+            </p>
+          </div>
+        </div>
+
+        <button type="button" onclick="closeAboutModal()" class="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-sm shrink-0 cursor-pointer">閉じる</button>
+      </div>
+    </div>
+    <!-- 5. 新・ランク＆クラス仕様モーダル（写真6888.png / 6889.png完全再現） -->
+    <div id="rank-rules-modal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+      <div class="w-full max-w-md bg-[#121622] rounded-3xl p-5 border border-slate-800 space-y-3.5 max-h-[88vh] flex flex-col relative">
+        <button
+          type="button"
+          onclick="closeRankRulesModal()"
+          class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#1e2436] text-slate-400 hover:text-white flex items-center justify-center cursor-pointer"
+        >
+          <i class="fa-solid fa-xmark text-xs"></i>
+        </button>
+
+        <div class="text-center space-y-1.5 pt-1 shrink-0">
+          <div class="w-11 h-11 rounded-2xl bg-indigo-950/90 border border-indigo-500/30 text-indigo-400 flex items-center justify-center mx-auto text-lg">
+            <i class="fa-solid fa-crown"></i>
+          </div>
+          <h3 class="font-black text-base sm:text-lg text-white">新・ランク＆クラス仕様（2ヶ月シーズン制）</h3>
+          <p class="text-[11px] font-bold text-slate-400">12/1起点で2ヶ月ごとにリセット！クラス5→1を駆け上がろう</p>
+        </div>
+
+        <!-- JSで現在ランクのハイライト＆「現在 クラスX」バッジ付きで動的描画 -->
+        <div id="rank-rules-list" class="overflow-y-auto custom-scrollbar space-y-2.5 pr-1"></div>
+
+        <button type="button" onclick="closeRankRulesModal()" class="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-sm shrink-0 cursor-pointer">閉じる</button>
+      </div>
+    </div>
+
+    <!-- 6. 全単語辞書モーダル -->
+    <div id="reference-modal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-3">
+      <div class="w-full max-w-md bg-[#121622] rounded-3xl p-4 border border-slate-800 space-y-2.5 h-[85vh] flex flex-col">
+        <div class="flex justify-between items-center shrink-0">
+          <div class="flex items-center gap-2">
+            <h3 class="font-black text-sm text-white">全単語辞書</h3>
+            <span id="ref-count-label" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-indigo-950 text-indigo-300">1500語</span>
+          </div>
+          <button type="button" onclick="closeReferenceModal()" class="text-slate-400 cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <input
+          type="text"
+          id="ref-search-input"
+          oninput="renderReferenceList()"
+          placeholder="単語・意味・番号で検索..."
+          class="w-full px-3 py-2 rounded-xl bg-[#181d2c] border border-slate-700 text-xs font-bold outline-none shrink-0"
+        />
+        <div class="flex gap-1 text-[10px] font-black shrink-0">
+          <button type="button" id="ref-filter-all" onclick="setRefStatusFilter('all')" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white cursor-pointer">すべて</button>
+          <button type="button" id="ref-filter-weak" onclick="setRefStatusFilter('weak')" class="px-2.5 py-1 rounded-lg bg-[#181d2c] text-slate-400 cursor-pointer">苦手</button>
+          <button type="button" id="ref-filter-unmastered" onclick="setRefStatusFilter('unmastered')" class="px-2.5 py-1 rounded-lg bg-[#181d2c] text-slate-400 cursor-pointer">未習得</button>
+          <button type="button" id="ref-filter-bookmarked" onclick="setRefStatusFilter('bookmarked')" class="px-2.5 py-1 rounded-lg bg-[#181d2c] text-slate-400 cursor-pointer">★My単語帳</button>
+        </div>
+        <div id="reference-list-container" class="flex-1 overflow-y-auto custom-scrollbar space-y-1.5 pr-1"></div>
+      </div>
+    </div>
+
+    <!-- 7. 単語詳細モーダル -->
+    <div id="word-detail-modal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+      <div class="w-full max-w-sm max-h-[88vh] overflow-y-auto custom-scrollbar bg-[#121622] rounded-3xl p-5 border border-slate-800 text-center relative">
+        <button type="button" onclick="closeWordDetailModal()" class="absolute top-3.5 right-3.5 text-slate-400 hover:text-white cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+        <div id="word-detail-content"></div>
+      </div>
+    </div>
+
+    <!-- 11. AIオリジナル長文生成モーダル -->
+    <div id="ai-passage-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+      <div class="w-full max-w-lg bg-[#121622] rounded-3xl p-5 border border-indigo-500/40 shadow-2xl space-y-3.5 max-h-[88vh] flex flex-col relative">
+        <button
+          type="button"
+          onclick="closeAiPassageModal()"
+          class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#1e2436] text-slate-400 hover:text-white flex items-center justify-center cursor-pointer"
+        >
+          <i class="fa-solid fa-xmark text-xs"></i>
+        </button>
+
+        <div class="text-center space-y-1 pt-0.5 shrink-0">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-950/90 border border-indigo-500/40 text-indigo-300 text-[10px] font-black">
+            <i class="fa-solid fa-wand-magic-sparkles"></i><span>GEMINI AI READING</span>
+          </div>
+          <h3 class="font-black text-base sm:text-lg text-white">ターゲット単語の実戦長文</h3>
+          <div id="ai-passage-target-chips" class="flex flex-wrap justify-center gap-1 pt-1"></div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 shrink-0">
+          <button
+            type="button"
+            id="ai-len-btn-mini"
+            onclick="generateAiPassage('mini')"
+            class="py-2 rounded-xl bg-indigo-600 text-white font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer"
+          >
+            <i class="fa-solid fa-bolt text-[10px]"></i><span>ミニ長文 (約80語)</span>
+          </button>
+          <button
+            type="button"
+            id="ai-len-btn-long"
+            onclick="generateAiPassage('long')"
+            class="py-2 rounded-xl bg-[#181d2c] hover:bg-[#22283a] border border-slate-700 text-slate-200 font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer"
+          >
+            <i class="fa-solid fa-book-open text-[10px]"></i><span>標準長文 (約160語)</span>
+          </button>
+        </div>
+
+        <div id="ai-passage-body" class="flex-1 overflow-y-auto custom-scrollbar space-y-3 text-left pr-1"></div>
+
+        <button type="button" onclick="closeAiPassageModal()" class="w-full py-3 rounded-2xl bg-[#1e2436] hover:bg-[#272f45] text-slate-200 font-black text-xs shrink-0 cursor-pointer">閉じる</button>
+      </div>
+    </div>
+
+    <!-- 8. アカウント認証モーダル -->
+    <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+      <div class="w-full max-w-sm bg-[#121622] rounded-3xl p-5 border border-slate-800 space-y-3">
+        <div class="flex justify-between items-center">
+          <h3 class="font-black text-base text-white">アカウント・クラウド同期</h3>
+          <button type="button" onclick="closeAuthModal()" class="text-slate-400 cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <p id="auth-error-msg" class="hidden text-xs font-bold text-rose-400 bg-rose-950/50 p-2 rounded-xl"></p>
+        <div id="auth-guest-view" class="space-y-2.5">
+          <button
+            type="button"
+            onclick="loginWithGoogle()"
+            class="w-full py-2.5 rounded-xl bg-[#181d2c] border border-slate-700 font-black text-xs flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <i class="fa-brands fa-google text-rose-400"></i><span>Googleでログイン</span>
+          </button>
+          <form onsubmit="submitEmailAuth(event)" class="space-y-2">
+            <input type="email" id="auth-email" placeholder="メールアドレス" required class="w-full px-3 py-2 rounded-xl bg-[#181d2c] border border-slate-700 text-xs font-bold" />
+            <input type="password" id="auth-password" placeholder="パスワード" required class="w-full px-3 py-2 rounded-xl bg-[#181d2c] border border-slate-700 text-xs font-bold" />
+            <div class="grid grid-cols-2 gap-2">
+              <button type="submit" onclick="window._authAction = 'login'" class="py-2 rounded-xl bg-indigo-600 text-white font-black text-xs cursor-pointer">ログイン</button>
+              <button type="submit" onclick="window._authAction = 'signup'" class="py-2 rounded-xl bg-[#181d2c] text-slate-300 font-bold text-xs cursor-pointer">新規登録</button>
+            </div>
+          </form>
+        </div>
+        <div id="auth-user-view" class="hidden space-y-3 text-center">
+          <p id="auth-user-email" class="text-xs font-bold text-emerald-400"></p>
+          <p id="auth-last-sync" class="text-[10px] text-slate-400"></p>
+          <button type="button" onclick="manualSyncNow()" class="w-full py-2.5 rounded-xl bg-indigo-600 text-white font-black text-xs cursor-pointer">今すぐ同期</button>
+          <button type="button" onclick="logoutFirebase()" class="w-full py-1.5 text-xs font-bold text-rose-400 cursor-pointer">ログアウト</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 9. ランキングモーダル（高機能・スタイリッシュ版） -->
+    <div id="ranking-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+      <div class="w-full max-w-lg bg-[#101420] rounded-3xl p-4 sm:p-5 border border-slate-800/90 shadow-2xl space-y-3 h-[86vh] flex flex-col">
+        <!-- ヘッダー -->
+        <div class="flex justify-between items-center shrink-0">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center">
+              <i class="fa-solid fa-trophy text-sm"></i>
+            </div>
+            <div>
+              <h3 class="font-black text-base text-white leading-tight">LEADERBOARD</h3>
+              <p class="text-[10px] font-bold text-slate-400">リアルタイム学習ランキング</p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onclick="closeRankingModal()"
+            class="w-8 h-8 rounded-full bg-[#1a2033] hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition cursor-pointer"
+          >
+            <i class="fa-solid fa-xmark text-xs"></i>
+          </button>
+        </div>
+
+        <!-- ゲスト案内 -->
+        <div id="ranking-guest-notice" class="hidden flex-1 flex flex-col items-center justify-center text-center space-y-3">
+          <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center text-xl">
+            <i class="fa-solid fa-user-lock"></i>
+          </div>
+          <p class="text-xs font-bold text-slate-400">ランキング参加・閲覧にはログインが必要です。</p>
+          <button
+            type="button"
+            onclick="
+              closeRankingModal();
+              openAuthModal();
+            "
+            class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-black text-xs shadow-lg cursor-pointer"
+          >
+            ログインする
+          </button>
+        </div>
+
+        <!-- メンバーエリア -->
+        <div id="ranking-member-area" class="flex-1 flex flex-col min-h-0 space-y-2.5">
+          <!-- ニックネーム設定 -->
+          <form onsubmit="saveRankingNickname(event)" class="flex gap-1.5 shrink-0">
+            <div class="relative flex-1">
+              <i class="fa-solid fa-pen text-[10px] text-slate-500 absolute left-3 top-1/2 -translate-y-1/2"></i>
+              <input
+                type="text"
+                id="ranking-nickname-input"
+                maxlength="12"
+                placeholder="表示名を設定 (12文字以内)"
+                class="w-full pl-8 pr-3 py-2 rounded-xl bg-[#171c2c] border border-slate-700/80 focus:border-indigo-500 outline-none text-xs font-bold text-white"
+              />
+            </div>
+            <button type="submit" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-black text-xs shrink-0 transition cursor-pointer">保存</button>
+          </form>
+
+          <!-- タブ切替 -->
+          <div class="grid grid-cols-3 gap-1 bg-[#171c2c] p-1 rounded-xl border border-slate-800/80 text-[11px] font-black shrink-0">
+            <button type="button" id="rank-tab-all" onclick="switchRankingTab('all')" class="py-1.5 rounded-lg bg-indigo-600 text-white shadow-sm transition cursor-pointer">シーズン累計</button>
+            <button type="button" id="rank-tab-weekly" onclick="switchRankingTab('weekly')" class="py-1.5 rounded-lg text-slate-400 hover:text-white transition cursor-pointer">週間pt</button>
+            <button type="button" id="rank-tab-score_attack" onclick="switchRankingTab('score_attack')" class="py-1.5 rounded-lg text-slate-400 hover:text-white transition cursor-pointer">
+              スコアアタック
+            </button>
+          </div>
+
+          <!-- 参加者数 ＆ 更新 -->
+          <div class="flex justify-between items-center text-[10px] font-bold text-slate-400 px-1 shrink-0">
+            <span id="ranking-count-label" class="flex items-center gap-1.5"> <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>参加: -- 名 </span>
+            <button type="button" onclick="loadLeaderboard()" class="text-indigo-400 hover:text-indigo-300 flex items-center gap-1 cursor-pointer">
+              <i class="fa-solid fa-arrows-rotate text-[9px]"></i>最新に更新
+            </button>
+          </div>
+
+          <!-- リスト本体 -->
+          <div id="leaderboard-list" class="flex-1 overflow-y-auto custom-scrollbar space-y-2 pr-1"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+    <!-- 単語データ & メインロジック -->
+    <script src="words.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>
